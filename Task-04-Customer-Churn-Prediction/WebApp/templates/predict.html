@@ -1,0 +1,304 @@
+
+{% extends "base.html" %}
+
+{% block title %}Predict Churn | ChurnIQ{% endblock %}
+
+{% block page_heading %}Predict Churn{% endblock %}
+
+{% block content %}
+
+<!-- Page Introduction -->
+<section class="prediction-intro">
+    <div>
+        <p class="section-eyebrow">CUSTOMER CHURN PREDICTION</p>
+        <h1>Analyse a <span class="accent-text">Customer</span></h1>
+        <p class="prediction-subtitle">
+            Enter the customer's information below to estimate their
+            likelihood of leaving the service.
+        </p>
+    </div>
+</section>
+
+
+<!-- Validation Error -->
+{% if error %}
+<div class="prediction-error">
+    <span>!</span>
+    {{ error }}
+</div>
+{% endif %}
+
+
+<!-- Prediction Form -->
+<form action="{{ url_for('predict') }}" method="POST"
+      class="prediction-form">
+
+    <!-- Personal Information -->
+    <section class="form-section">
+
+        <div class="form-section-heading">
+            <div class="form-section-icon">01</div>
+            <div>
+                <h2>Personal Information</h2>
+                <p>Basic details about the customer</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender" required>
+                    <option value="" disabled selected>Select gender</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="SeniorCitizen">Senior Citizen</label>
+                <select id="SeniorCitizen" name="SeniorCitizen" required>
+                    <option value="" disabled selected>Select option</option>
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Partner">Partner</label>
+                <select id="Partner" name="Partner" required>
+                    <option value="" disabled selected>Select option</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Dependents">Dependents</label>
+                <select id="Dependents" name="Dependents" required>
+                    <option value="" disabled selected>Select option</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Services and Subscription -->
+    <section class="form-section">
+
+        <div class="form-section-heading">
+            <div class="form-section-icon">02</div>
+            <div>
+                <h2>Services & Subscription</h2>
+                <p>Customer tenure and subscribed services</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="tenure">Tenure (Months)</label>
+                <input
+                    type="number"
+                    id="tenure"
+                    name="tenure"
+                    min="0"
+                    max="100"
+                    step="1"
+                    placeholder="e.g. 12"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="PhoneService">Phone Service</label>
+                <select id="PhoneService" name="PhoneService" required>
+                    <option value="" disabled selected>Select option</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="MultipleLines">Multiple Lines</label>
+                <select id="MultipleLines" name="MultipleLines" required>
+                    <option value="" disabled selected>Select option</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No phone service">No phone service</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="InternetService">Internet Service</label>
+                <select id="InternetService" name="InternetService" required>
+                    <option value="" disabled selected>Select option</option>
+                    <option value="DSL">DSL</option>
+                    <option value="Fiber optic">Fiber optic</option>
+                    <option value="No">No internet service</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="OnlineSecurity">Online Security</label>
+                <select id="OnlineSecurity" name="OnlineSecurity" required>
+                    <option value="" disabled selected>Select option</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="OnlineBackup">Online Backup</label>
+                <select id="OnlineBackup" name="OnlineBackup" required>
+                    <option value="" disabled selected>Select option</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="DeviceProtection">Device Protection</label>
+                <select id="DeviceProtection" name="DeviceProtection" required>
+                    <option value="" disabled selected>Select option</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="TechSupport">Tech Support</label>
+                <select id="TechSupport" name="TechSupport" required>
+                    <option value="" disabled selected>Select option</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="StreamingTV">Streaming TV</label>
+                <select id="StreamingTV" name="StreamingTV" required>
+                    <option value="" disabled selected>Select option</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="StreamingMovies">Streaming Movies</label>
+                <select id="StreamingMovies" name="StreamingMovies" required>
+                    <option value="" disabled selected>Select option</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                </select>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Contract and Billing -->
+    <section class="form-section">
+
+        <div class="form-section-heading">
+            <div class="form-section-icon">03</div>
+            <div>
+                <h2>Contract & Billing</h2>
+                <p>Payment preferences and billing information</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="Contract">Contract Type</label>
+                <select id="Contract" name="Contract" required>
+                    <option value="" disabled selected>Select contract</option>
+                    <option value="Month-to-month">Month-to-month</option>
+                    <option value="One year">One year</option>
+                    <option value="Two year">Two year</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="PaperlessBilling">Paperless Billing</label>
+                <select id="PaperlessBilling" name="PaperlessBilling" required>
+                    <option value="" disabled selected>Select option</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="PaymentMethod">Payment Method</label>
+                <select id="PaymentMethod" name="PaymentMethod" required>
+                    <option value="" disabled selected>Select payment method</option>
+                    <option value="Electronic check">Electronic check</option>
+                    <option value="Mailed check">Mailed check</option>
+                    <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                    <option value="Credit card (automatic)">Credit card (automatic)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="MonthlyCharges">Monthly Charges</label>
+                <div class="input-with-prefix">
+                    <span>₹</span>
+                    <input
+                        type="number"
+                        id="MonthlyCharges"
+                        name="MonthlyCharges"
+                        min="0"
+                        step="0.01"
+                        placeholder="e.g. 70.35"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="TotalCharges">Total Charges</label>
+                <div class="input-with-prefix">
+                    <span>₹</span>
+                    <input
+                        type="number"
+                        id="TotalCharges"
+                        name="TotalCharges"
+                        min="0"
+                        step="0.01"
+                        placeholder="e.g. 844.20"
+                        required
+                    >
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Form Submission -->
+    <section class="form-submit-section">
+
+        <div>
+            <h3>Ready to analyse?</h3>
+            <p>Review the information and generate a customer churn prediction.</p>
+        </div>
+
+        <button type="submit" class="btn btn-primary prediction-submit-btn">
+            Analyse Customer <span>→</span>
+        </button>
+
+    </section>
+
+</form>
+
+{% endblock %}

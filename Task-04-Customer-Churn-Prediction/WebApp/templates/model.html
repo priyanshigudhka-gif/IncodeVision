@@ -1,0 +1,315 @@
+
+{% extends "base.html" %}
+
+{% block title %}Model Performance | ChurnIQ{% endblock %}
+
+{% block page_heading %}Model Performance{% endblock %}
+
+{% block content %}
+
+<!-- Page Introduction -->
+<section class="welcome-section">
+    <div>
+        <p class="section-eyebrow">MACHINE LEARNING EVALUATION</p>
+        <h1>Model <span class="accent-text">Performance</span></h1>
+        <p class="welcome-description">
+            Evaluate the performance of the trained Logistic Regression
+            model using classification metrics and test-set results.
+        </p>
+    </div>
+</section>
+
+
+<!-- Model Overview -->
+<section class="dashboard-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-eyebrow">SELECTED MODEL</p>
+            <h2>Logistic Regression</h2>
+        </div>
+
+        <span class="chart-tag">Final Model</span>
+    </div>
+
+    <div class="dashboard-card model-overview-card">
+
+        <div class="model-overview-item">
+            <span>Algorithm</span>
+            <strong>Logistic Regression</strong>
+        </div>
+
+        <div class="model-overview-item">
+            <span>Decision Threshold</span>
+            <strong>0.40</strong>
+        </div>
+
+        <div class="model-overview-item">
+            <span>Training Samples</span>
+            <strong>5,634</strong>
+        </div>
+
+        <div class="model-overview-item">
+            <span>Testing Samples</span>
+            <strong>1,409</strong>
+        </div>
+
+        <div class="model-overview-item">
+            <span>Processed Features</span>
+            <strong>45</strong>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Performance Metrics -->
+<section class="dashboard-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-eyebrow">TEST SET EVALUATION</p>
+            <h2>Classification Metrics</h2>
+        </div>
+    </div>
+
+    <div class="kpi-grid">
+
+        <div class="kpi-card">
+            <div class="kpi-top">
+                <span class="kpi-label">Accuracy</span>
+                <div class="kpi-icon icon-teal">✓</div>
+            </div>
+            <h2>78.21%</h2>
+            <p class="kpi-description">Overall correct predictions</p>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-top">
+                <span class="kpi-label">Precision</span>
+                <div class="kpi-icon icon-purple">◎</div>
+            </div>
+            <h2>57.70%</h2>
+            <p class="kpi-description">Correctness of churn predictions</p>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-top">
+                <span class="kpi-label">Recall</span>
+                <div class="kpi-icon icon-cyan">↗</div>
+            </div>
+            <h2>67.11%</h2>
+            <p class="kpi-description">Churn customers identified</p>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-top">
+                <span class="kpi-label">F1-Score</span>
+                <div class="kpi-icon icon-green">⌁</div>
+            </div>
+            <h2>62.05%</h2>
+            <p class="kpi-description">Balance of precision and recall</p>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-top">
+                <span class="kpi-label">ROC-AUC</span>
+                <div class="kpi-icon icon-teal">◈</div>
+            </div>
+            <h2>84.27%</h2>
+            <p class="kpi-description">Ability to distinguish both classes</p>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-top">
+                <span class="kpi-label">Average Precision</span>
+                <div class="kpi-icon icon-purple">▥</div>
+            </div>
+            <h2>63.25%</h2>
+            <p class="kpi-description">Precision-recall performance</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Visual Confusion Matrix -->
+<section class="dashboard-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-eyebrow">PREDICTION ANALYSIS</p>
+            <h2>Confusion Matrix</h2>
+        </div>
+    </div>
+
+    <div class="dashboard-card confusion-matrix-card">
+
+        <div class="card-heading">
+            <div>
+                <h3>Actual vs Predicted Classification</h3>
+                <p>Test-set results at the 0.40 decision threshold</p>
+            </div>
+        </div>
+
+
+        <div class="matrix-visual-wrapper">
+
+            <div class="matrix-predicted-label">
+                PREDICTED CLASS
+            </div>
+
+            <div class="matrix-column-labels">
+                <span>Not Churn (0)</span>
+                <span>Churn (1)</span>
+            </div>
+
+            <div class="matrix-content">
+
+                <div class="matrix-actual-label">
+                    ACTUAL<br>CLASS
+                </div>
+
+                <div class="matrix-grid">
+
+                    <!-- True Negative -->
+                    <div class="matrix-cell matrix-correct">
+                        <span class="matrix-value">851</span>
+                        <strong>True Negative</strong>
+                        <span class="matrix-description">
+                            Correctly predicted<br>Not Churn
+                        </span>
+                    </div>
+
+                    <!-- False Positive -->
+                    <div class="matrix-cell matrix-incorrect">
+                        <span class="matrix-value">184</span>
+                        <strong>False Positive</strong>
+                        <span class="matrix-description">
+                            Incorrectly predicted<br>Churn
+                        </span>
+                    </div>
+
+                    <!-- False Negative -->
+                    <div class="matrix-cell matrix-incorrect">
+                        <span class="matrix-value">123</span>
+                        <strong>False Negative</strong>
+                        <span class="matrix-description">
+                            Missed Churn<br>customers
+                        </span>
+                    </div>
+
+                    <!-- True Positive -->
+                    <div class="matrix-cell matrix-correct">
+                        <span class="matrix-value">251</span>
+                        <strong>True Positive</strong>
+                        <span class="matrix-description">
+                            Correctly predicted<br>Churn
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="matrix-legend">
+
+            <div class="matrix-legend-item">
+                <span class="matrix-legend-color matrix-legend-correct"></span>
+                <span>Correct Predictions</span>
+            </div>
+
+            <div class="matrix-legend-item">
+                <span class="matrix-legend-color matrix-legend-incorrect"></span>
+                <span>Incorrect Predictions</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Model Interpretation -->
+<section class="dashboard-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-eyebrow">PERFORMANCE INTERPRETATION</p>
+            <h2>Understanding the Results</h2>
+        </div>
+    </div>
+
+    <div class="insights-grid">
+
+        <div class="insight-card">
+            <div class="insight-icon insight-teal">◎</div>
+            <div>
+                <h3>Churn Detection</h3>
+                <p>
+                    The model identified 251 out of 374 actual churn
+                    customers in the test dataset, achieving a recall
+                    of <strong>67.11%</strong>.
+                </p>
+            </div>
+        </div>
+
+        <div class="insight-card">
+            <div class="insight-icon insight-purple">⌁</div>
+            <div>
+                <h3>Class Separation</h3>
+                <p>
+                    An ROC-AUC score of <strong>84.27%</strong>
+                    indicates that the model can distinguish between
+                    churn and non-churn customers reasonably well.
+                </p>
+            </div>
+        </div>
+
+        <div class="insight-card">
+            <div class="insight-icon insight-cyan">↗</div>
+            <div>
+                <h3>Threshold Selection</h3>
+                <p>
+                    The decision threshold was adjusted to
+                    <strong>0.40</strong> using validation data
+                    to improve the balance between precision and recall.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Evaluation Note -->
+<section class="dashboard-section">
+
+    <div class="dashboard-card model-note-card">
+
+        <h3>Evaluation Note</h3>
+
+        <p>
+            All metrics shown above represent the final model's
+            performance on the held-out test dataset. The confusion
+            matrix uses the selected 0.40 decision threshold.
+        </p>
+
+        <p>
+            These results reflect the model's performance on this
+            dataset and do not guarantee identical performance
+            on future customer records.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

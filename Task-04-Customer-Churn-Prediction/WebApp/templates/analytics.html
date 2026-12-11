@@ -1,0 +1,571 @@
+
+{% extends "base.html" %}
+
+{% block title %}Churn Analytics | ChurnIQ{% endblock %}
+
+{% block page_heading %}Churn Analytics{% endblock %}
+
+{% block content %}
+
+<!-- Page Introduction -->
+<section class="welcome-section">
+    <div>
+        <p class="section-eyebrow">DATA EXPLORATION</p>
+        <h1>Customer <span class="accent-text">Churn Analytics</span></h1>
+        <p class="welcome-description">
+            Explore customer behaviour, identify churn patterns,
+            and understand the factors associated with customer attrition.
+        </p>
+    </div>
+</section>
+
+
+<!-- Overall Churn Distribution -->
+<section class="dashboard-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-eyebrow">CUSTOMER OVERVIEW</p>
+            <h2>Churn Distribution</h2>
+        </div>
+    </div>
+
+    <div class="charts-grid">
+
+        <div class="dashboard-card chart-card">
+
+            <div class="card-heading">
+                <div>
+                    <h3>Customer Distribution</h3>
+                    <p>Overall retained and churned customers</p>
+                </div>
+                <span class="chart-tag">7,043 Records</span>
+            </div>
+
+            <div class="chart-container doughnut-container">
+                <canvas id="analyticsDistributionChart"></canvas>
+            </div>
+
+            <div class="chart-legend">
+
+                <div class="legend-item">
+                    <span class="legend-dot retained-dot"></span>
+                    <span>Retained</span>
+                    <strong>5,174 (73.46%)</strong>
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-dot churned-dot"></span>
+                    <span>Churned</span>
+                    <strong>1,869 (26.54%)</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-card analytics-summary-card">
+
+            <p class="section-eyebrow">DATASET SUMMARY</p>
+
+            <div class="analytics-stat">
+                <span>Total Customers</span>
+                <strong>7,043</strong>
+            </div>
+
+            <div class="analytics-stat">
+                <span>Churned Customers</span>
+                <strong class="purple-text">1,869</strong>
+            </div>
+
+            <div class="analytics-stat">
+                <span>Retained Customers</span>
+                <strong class="green-text">5,174</strong>
+            </div>
+
+            <div class="analytics-stat">
+                <span>Overall Churn Rate</span>
+                <strong>26.54%</strong>
+            </div>
+
+            <p class="analytics-note">
+                The dataset contains more retained customers than
+                churned customers, indicating an imbalanced target.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Contract Analysis -->
+<section class="dashboard-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-eyebrow">SUBSCRIPTION BEHAVIOUR</p>
+            <h2>Churn Rate by Contract</h2>
+        </div>
+    </div>
+
+    <div class="dashboard-card chart-card">
+
+        <div class="card-heading">
+            <div>
+                <h3>Contract Type Comparison</h3>
+                <p>Percentage of customers who churned within each contract category</p>
+            </div>
+        </div>
+
+        <div class="chart-container analytics-chart-container">
+            <canvas id="analyticsContractChart"></canvas>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Tenure Analysis -->
+<section class="dashboard-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-eyebrow">CUSTOMER LIFECYCLE</p>
+            <h2>Churn Rate by Tenure</h2>
+        </div>
+    </div>
+
+    <div class="dashboard-card chart-card">
+
+        <div class="card-heading">
+            <div>
+                <h3>Tenure Group Comparison</h3>
+                <p>Churn percentage across customer relationship durations</p>
+            </div>
+        </div>
+
+        <div class="chart-container analytics-chart-container">
+            <canvas id="analyticsTenureChart"></canvas>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Internet and Payment Analysis -->
+<section class="dashboard-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-eyebrow">SERVICE & BILLING PATTERNS</p>
+            <h2>Customer Service Analysis</h2>
+        </div>
+    </div>
+
+    <div class="charts-grid">
+
+        <div class="dashboard-card chart-card">
+
+            <div class="card-heading">
+                <div>
+                    <h3>Churn by Internet Service</h3>
+                    <p>Customer churn counts by internet category</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="internetServiceChart"></canvas>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-card chart-card">
+
+            <div class="card-heading">
+                <div>
+                    <h3>Churn by Payment Method</h3>
+                    <p>Customer churn counts by payment category</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="paymentMethodChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Key Findings -->
+<section class="dashboard-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-eyebrow">EDA OBSERVATIONS</p>
+            <h2>Key Customer Insights</h2>
+        </div>
+    </div>
+
+
+    <div class="insights-grid">
+
+        <div class="insight-card">
+            <div class="insight-icon insight-purple">⌁</div>
+            <div>
+                <h3>Contract Type</h3>
+                <p>
+                    Month-to-month contracts have a churn rate of
+                    <strong>42.71%</strong>, compared with 11.27%
+                    for one-year contracts and 2.83% for two-year contracts.
+                </p>
+            </div>
+        </div>
+
+
+        <div class="insight-card">
+            <div class="insight-icon insight-teal">◷</div>
+            <div>
+                <h3>Customer Tenure</h3>
+                <p>
+                    Customers with 0–12 months of tenure have a
+                    churn rate of <strong>47.44%</strong>.
+                    Churn generally decreases across longer tenure groups.
+                </p>
+            </div>
+        </div>
+
+
+        <div class="insight-card">
+            <div class="insight-icon insight-cyan">◎</div>
+            <div>
+                <h3>Internet Service</h3>
+                <p>
+                    Fiber optic customers show a higher churn count
+                    in the dataset. This is a count-based observation,
+                    not a comparison of churn rates.
+                </p>
+            </div>
+        </div>
+
+
+        <div class="insight-card">
+            <div class="insight-icon insight-purple">▤</div>
+            <div>
+                <h3>Payment Method</h3>
+                <p>
+                    Electronic check customers account for a higher
+                    churn count than the other payment categories.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+// Common chart settings
+Chart.defaults.color = '#9DB0B5';
+Chart.defaults.font.family = 'Inter, sans-serif';
+
+
+// 1. Customer Churn Distribution
+new Chart(
+    document.getElementById('analyticsDistributionChart'),
+    {
+        type: 'doughnut',
+
+        data: {
+            labels: ['Retained', 'Churned'],
+
+            datasets: [{
+                data: [5174, 1869],
+                backgroundColor: ['#36C9A4', '#B69AF5'],
+                borderWidth: 0,
+                hoverOffset: 8
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '72%',
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    }
+);
+
+
+// 2. Churn Rate by Contract
+new Chart(
+    document.getElementById('analyticsContractChart'),
+    {
+        type: 'bar',
+
+        data: {
+            labels: [
+                'Month-to-month',
+                'One year',
+                'Two year'
+            ],
+
+            datasets: [{
+                label: 'Churn Rate',
+                data: [42.71, 11.27, 2.83],
+
+                backgroundColor: [
+                    '#B69AF5',
+                    '#62D9C0',
+                    '#36C9A4'
+                ],
+
+                borderRadius: 7,
+                borderSkipped: false
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                x: {
+                    grid: {
+                        display: false
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+                    max: 50,
+
+                    ticks: {
+                        callback: value => value + '%'
+                    },
+
+                    grid: {
+                        color: 'rgba(157, 176, 181, 0.10)'
+                    }
+                }
+            }
+        }
+    }
+);
+
+
+// 3. Churn Rate by Tenure
+new Chart(
+    document.getElementById('analyticsTenureChart'),
+    {
+        type: 'line',
+
+        data: {
+            labels: [
+                '0–12 Months',
+                '13–24 Months',
+                '25–48 Months',
+                '49–72 Months'
+            ],
+
+            datasets: [{
+                label: 'Churn Rate',
+
+                data: [47.44, 28.71, 20.39, 9.51],
+
+                borderColor: '#62D9C0',
+                backgroundColor: 'rgba(98, 217, 192, 0.12)',
+
+                pointBackgroundColor: '#B69AF5',
+                pointRadius: 5,
+
+                fill: true,
+                tension: 0.35
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                x: {
+                    grid: {
+                        display: false
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+                    max: 60,
+
+                    ticks: {
+                        callback: value => value + '%'
+                    },
+
+                    grid: {
+                        color: 'rgba(157, 176, 181, 0.10)'
+                    }
+                }
+            }
+        }
+    }
+);
+
+
+// 4. Churn Count by Internet Service
+new Chart(
+    document.getElementById('internetServiceChart'),
+    {
+        type: 'bar',
+
+        data: {
+            labels: [
+                'DSL',
+                'Fiber optic',
+                'No Internet'
+            ],
+
+            datasets: [{
+                label: 'Churned Customers',
+
+                data: [459, 1297, 113],
+
+                backgroundColor: [
+                    '#62D9C0',
+                    '#B69AF5',
+                    '#36C9A4'
+                ],
+
+                borderRadius: 7,
+                borderSkipped: false
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                x: {
+                    grid: {
+                        display: false
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+
+                    grid: {
+                        color: 'rgba(157, 176, 181, 0.10)'
+                    }
+                }
+            }
+        }
+    }
+);
+
+
+// 5. Churn Count by Payment Method
+new Chart(
+    document.getElementById('paymentMethodChart'),
+    {
+        type: 'bar',
+
+        data: {
+            labels: [
+                'Electronic Check',
+                'Mailed Check',
+                'Bank Transfer',
+                'Credit Card'
+            ],
+
+            datasets: [{
+                label: 'Churned Customers',
+
+                data: [1071, 308, 258, 232],
+
+                backgroundColor: [
+                    '#B69AF5',
+                    '#62D9C0',
+                    '#36C9A4',
+                    '#7E9DA8'
+                ],
+
+                borderRadius: 7,
+                borderSkipped: false
+            }]
+        },
+
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                x: {
+                    beginAtZero: true,
+
+                    grid: {
+                        color: 'rgba(157, 176, 181, 0.10)'
+                    }
+                },
+
+                y: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    }
+);
+
+</script>
+
+{% endblock %}

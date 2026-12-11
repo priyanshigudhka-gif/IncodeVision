@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}ChurnIQ{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="brand-symbol">C</i>
+                </div>
+
+                <div class="brand-text">
+                    <h2>ChurnIQ</h2>
+                    <span>Customer Analytics</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">MAIN MENU</p>
+
+                <nav class="navigation">
+
+                    <!-- Dashboard -->
+                    <a href="{{ url_for('dashboard') }}"
+                       class="nav-link {% if request.path == '/' %}active{% endif %}">
+
+                        <span class="nav-icon">◫</span>
+                        <span>Dashboard</span>
+
+                    </a>
+
+
+                    <!-- Predict Churn -->
+                    <a href="{{ url_for('predict') }}"
+                       class="nav-link {% if request.path == '/predict' %}active{% endif %}">
+
+                        <span class="nav-icon">◎</span>
+                        <span>Predict Churn</span>
+
+                    </a>
+
+
+                    <!-- Churn Analytics -->
+                    <a href="{{ url_for('analytics') }}"
+                       class="nav-link {% if request.path == '/analytics' %}active{% endif %}">
+
+                        <span class="nav-icon">▥</span>
+                        <span>Churn Analytics</span>
+
+                    </a>
+
+
+                    <!-- Model Performance -->
+                    <a href="/model"
+                       class="nav-link {% if request.path == '/model' %}active{% endif %}">
+
+                        <span class="nav-icon">⌘</span>
+                        <span>Model Performance</span>
+
+                    </a>
+
+                </nav>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="topbar-label">CUSTOMER CHURN PLATFORM</p>
+                    <h3>{% block page_heading %}Dashboard{% endblock %}</h3>
+                </div>
+            </header>
+
+
+            <section class="page-content">
+                {% block content %}
+
+                {% endblock %}
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,511 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | ChurnIQ{% endblock %}
+
+{% block page_heading %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- Welcome Section -->
+<section class="welcome-section">
+    <div>
+        <p class="section-eyebrow">OVERVIEW</p>
+        <h1>Welcome to <span class="accent-text">ChurnIQ</span></h1>
+        <p class="welcome-description">
+            Understand customer behaviour, monitor churn patterns,
+            and make data-driven retention decisions.
+        </p>
+    </div>
+
+    <a href="/predict" class="primary-button">
+        <span>＋</span> New Prediction
+    </a>
+</section>
+
+
+<!-- KPI Cards -->
+<section class="kpi-grid">
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Total Customers</span>
+            <div class="kpi-icon icon-teal">♙</div>
+        </div>
+
+        <h2>7,043</h2>
+        <p class="kpi-description">Total customer records</p>
+    </div>
+
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Churned Customers</span>
+            <div class="kpi-icon icon-purple">↗</div>
+        </div>
+
+        <h2>1,869</h2>
+        <p class="kpi-description">
+            <span class="purple-text">26.54%</span> of total customers
+        </p>
+    </div>
+
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Retained Customers</span>
+            <div class="kpi-icon icon-green">✓</div>
+        </div>
+
+        <h2>5,174</h2>
+        <p class="kpi-description">
+            <span class="green-text">73.46%</span> of total customers
+        </p>
+    </div>
+
+
+    <div class="kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Model ROC-AUC</span>
+            <div class="kpi-icon icon-cyan">⌁</div>
+        </div>
+
+        <h2>84.27%</h2>
+        <p class="kpi-description">Final test-set performance</p>
+    </div>
+
+</section>
+
+
+<!-- Charts Section -->
+<section class="dashboard-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-eyebrow">CUSTOMER INSIGHTS</p>
+            <h2>Churn Analytics Overview</h2>
+        </div>
+
+        <a href="/analytics" class="text-link">
+            View all analytics →
+        </a>
+    </div>
+
+
+    <div class="charts-grid">
+
+        <!-- Customer Churn Distribution -->
+        <div class="dashboard-card chart-card">
+
+            <div class="card-heading">
+                <div>
+                    <h3>Customer Churn Distribution</h3>
+                    <p>Retained vs churned customers</p>
+                </div>
+
+                <span class="chart-tag">Overall</span>
+            </div>
+
+            <div class="chart-container doughnut-container">
+                <canvas id="churnDistributionChart"></canvas>
+            </div>
+
+            <div class="chart-legend">
+                <div class="legend-item">
+                    <span class="legend-dot retained-dot"></span>
+                    <span>Retained</span>
+                    <strong>5,174</strong>
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-dot churned-dot"></span>
+                    <span>Churned</span>
+                    <strong>1,869</strong>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Contract Churn Rate -->
+        <div class="dashboard-card chart-card">
+
+            <div class="card-heading">
+                <div>
+                    <h3>Churn Rate by Contract</h3>
+                    <p>Percentage of customers who churned</p>
+                </div>
+
+                <span class="chart-tag">Contract</span>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="contractChurnChart"></canvas>
+            </div>
+
+        </div>
+
+
+        <!-- Tenure Churn Rate -->
+        <div class="dashboard-card chart-card full-width-card">
+
+            <div class="card-heading">
+                <div>
+                    <h3>Churn Rate by Customer Tenure</h3>
+                    <p>How churn varies with customer relationship duration</p>
+                </div>
+
+                <span class="chart-tag">Tenure</span>
+            </div>
+
+            <div class="chart-container tenure-chart-container">
+                <canvas id="tenureChurnChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Key Insights -->
+<section class="dashboard-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-eyebrow">KEY FINDINGS</p>
+            <h2>Customer Behaviour Insights</h2>
+        </div>
+    </div>
+
+
+    <div class="insights-grid">
+
+        <div class="insight-card">
+            <div class="insight-icon insight-purple">⌁</div>
+            <div>
+                <h3>Contract Type Matters</h3>
+                <p>
+                    Month-to-month customers have a churn rate of
+                    <strong>42.71%</strong>, considerably higher than
+                    customers on longer-term contracts.
+                </p>
+            </div>
+        </div>
+
+
+        <div class="insight-card">
+            <div class="insight-icon insight-teal">◷</div>
+            <div>
+                <h3>Early Customer Retention</h3>
+                <p>
+                    Customers with 0–12 months of tenure have a
+                    churn rate of <strong>47.44%</strong>.
+                    Churn generally decreases as tenure increases.
+                </p>
+            </div>
+        </div>
+
+
+        <div class="insight-card">
+            <div class="insight-icon insight-cyan">◎</div>
+            <div>
+                <h3>Model Performance</h3>
+                <p>
+                    The Logistic Regression model achieved an
+                    ROC-AUC of <strong>84.27%</strong> on the final
+                    test dataset.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Quick Actions -->
+<section class="dashboard-section quick-actions-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-eyebrow">GET STARTED</p>
+            <h2>Explore ChurnIQ</h2>
+        </div>
+    </div>
+
+
+    <div class="quick-actions-grid">
+
+        <a href="/predict" class="action-card">
+            <div class="action-icon">◎</div>
+            <div>
+                <h3>Predict Customer Churn</h3>
+                <p>Analyse a customer profile and estimate churn risk.</p>
+            </div>
+            <span class="action-arrow">→</span>
+        </a>
+
+
+        <a href="/analytics" class="action-card">
+            <div class="action-icon">▥</div>
+            <div>
+                <h3>Explore Analytics</h3>
+                <p>Discover customer patterns and churn behaviour.</p>
+            </div>
+            <span class="action-arrow">→</span>
+        </a>
+
+
+        <a href="/model" class="action-card">
+            <div class="action-icon">⌘</div>
+            <div>
+                <h3>Model Performance</h3>
+                <p>Explore evaluation metrics and model performance.</p>
+            </div>
+            <span class="action-arrow">→</span>
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+// Common Chart.js settings
+Chart.defaults.color = '#9DB0B5';
+Chart.defaults.font.family = 'Inter, sans-serif';
+
+
+// 1. Customer Churn Distribution
+const distributionCanvas = document.getElementById(
+    'churnDistributionChart'
+);
+
+new Chart(distributionCanvas, {
+    type: 'doughnut',
+
+    data: {
+        labels: ['Retained', 'Churned'],
+
+        datasets: [{
+            data: [5174, 1869],
+            backgroundColor: ['#36C9A4', '#B69AF5'],
+            borderWidth: 0,
+            hoverOffset: 8
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        cutout: '72%',
+
+        plugins: {
+            legend: {
+                display: false
+            },
+
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        const total = 7043;
+                        const percentage =
+                            (context.raw / total * 100).toFixed(2);
+
+                        return context.label + ': ' +
+                            context.raw.toLocaleString() +
+                            ' (' + percentage + '%)';
+                    }
+                }
+            }
+        }
+    }
+});
+
+
+// 2. Churn Rate by Contract
+const contractCanvas = document.getElementById(
+    'contractChurnChart'
+);
+
+new Chart(contractCanvas, {
+    type: 'bar',
+
+    data: {
+        labels: ['Month-to-month', 'One year', 'Two year'],
+
+        datasets: [{
+            label: 'Churn Rate',
+            data: [42.71, 11.27, 2.83],
+
+            backgroundColor: [
+                '#B69AF5',
+                '#62D9C0',
+                '#36C9A4'
+            ],
+
+            borderRadius: 7,
+            borderSkipped: false,
+            barThickness: 34
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+            legend: {
+                display: false
+            },
+
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return 'Churn Rate: ' +
+                            context.raw + '%';
+                    }
+                }
+            }
+        },
+
+        scales: {
+            x: {
+                grid: {
+                    display: false
+                },
+
+                ticks: {
+                    maxRotation: 0,
+                    minRotation: 0
+                },
+
+                border: {
+                    display: false
+                }
+            },
+
+            y: {
+                beginAtZero: true,
+                max: 50,
+
+                ticks: {
+                    callback: function(value) {
+                        return value + '%';
+                    }
+                },
+
+                grid: {
+                    color: 'rgba(157, 176, 181, 0.10)'
+                },
+
+                border: {
+                    display: false
+                }
+            }
+        }
+    }
+});
+
+
+// 3. Churn Rate by Tenure
+const tenureCanvas = document.getElementById(
+    'tenureChurnChart'
+);
+
+new Chart(tenureCanvas, {
+    type: 'line',
+
+    data: {
+        labels: [
+            '0–12 Months',
+            '13–24 Months',
+            '25–48 Months',
+            '49–72 Months'
+        ],
+
+        datasets: [{
+            label: 'Churn Rate',
+
+            data: [47.44, 28.71, 20.39, 9.51],
+
+            borderColor: '#62D9C0',
+            backgroundColor: 'rgba(98, 217, 192, 0.12)',
+
+            pointBackgroundColor: '#B69AF5',
+            pointBorderColor: '#101C24',
+            pointBorderWidth: 3,
+            pointRadius: 5,
+            pointHoverRadius: 8,
+
+            fill: true,
+            tension: 0.35
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+            legend: {
+                display: false
+            },
+
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return 'Churn Rate: ' +
+                            context.raw + '%';
+                    }
+                }
+            }
+        },
+
+        scales: {
+            x: {
+                grid: {
+                    display: false
+                },
+
+                border: {
+                    display: false
+                }
+            },
+
+            y: {
+                beginAtZero: true,
+                max: 60,
+
+                ticks: {
+                    callback: function(value) {
+                        return value + '%';
+                    }
+                },
+
+                grid: {
+                    color: 'rgba(157, 176, 181, 0.10)'
+                },
+
+                border: {
+                    display: false
+                }
+            }
+        }
+    }
+});
+
+</script>
+
+{% endblock %}
